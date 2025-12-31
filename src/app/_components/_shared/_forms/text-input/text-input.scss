@@ -1,0 +1,280 @@
+// ============================================
+// Text Input Component
+// ============================================
+
+.input-wrapper {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.input-container {
+  position: relative;
+  padding-top: 1.25rem;
+}
+
+// ============================================
+// Input Field
+// ============================================
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 2.5rem 0.75rem 0;
+  font-size: 1rem;
+  color: #1e293b;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #cbd5e1;
+  outline: none;
+  transition: border-color 0.3s ease;
+
+  &:focus {
+    border-bottom-color: #3b82f6;
+  }
+
+  &::placeholder {
+    color: transparent;
+  }
+
+  // Transparent variant for dark backgrounds
+  &.transparent {
+    color: #ffffff;
+    border-bottom-color: rgba(255, 255, 255, 0.3);
+
+    &:focus {
+      border-bottom-color: #60a5fa;
+    }
+  }
+
+  // Error state
+  &.is-error {
+    border-bottom-color: #ef4444;
+  }
+
+  // Success state
+  &.is-success {
+    border-bottom-color: #10b981;
+  }
+}
+
+// ============================================
+// Floating Label
+// ============================================
+
+.input-label {
+  position: absolute;
+  left: 0;
+  top: 1.25rem;
+  font-size: 1rem;
+  color: #64748b;
+  pointer-events: none;
+  transform: translateY(0.75rem);
+  transform-origin: left center;
+  transition: all 0.3s ease;
+
+  // Transparent variant
+  &.transparent {
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+// Label moves up when input is focused or has value
+.input-field:focus + .input-label,
+.input-field:not(:placeholder-shown) + .input-label,
+.input-field.has-value + .input-label {
+  top: 0;
+  transform: translateY(0) scale(0.8);
+  color: #3b82f6;
+}
+
+// Transparent label when focused/filled
+.input-field.transparent:focus + .input-label,
+.input-field.transparent:not(:placeholder-shown) + .input-label,
+.input-field.transparent.has-value + .input-label {
+  color: #93c5fd;
+}
+
+// Unfocused but has value
+.input-field:not(:focus):not(:placeholder-shown) + .input-label,
+.input-field:not(:focus).has-value + .input-label {
+  color: #64748b;
+}
+
+.input-field.transparent:not(:focus):not(:placeholder-shown) + .input-label,
+.input-field.transparent:not(:focus).has-value + .input-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+// Error label color
+.input-field.is-error + .input-label {
+  color: #ef4444 !important;
+}
+
+// Success label color
+.input-field.is-success + .input-label {
+  color: #10b981 !important;
+}
+
+// ============================================
+// Animated Underline
+// ============================================
+
+.input-underline {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #3b82f6;
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+  pointer-events: none;
+
+  &.transparent {
+    background: #60a5fa;
+  }
+
+  &.is-error {
+    background: #ef4444;
+    width: 100%;
+  }
+
+  &.is-success {
+    background: #10b981;
+    width: 100%;
+  }
+}
+
+.input-field:focus ~ .input-underline {
+  width: 100%;
+}
+
+// ============================================
+// Icons Container
+// ============================================
+
+.input-icons {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+}
+
+.icon-spinner {
+  color: #3b82f6;
+  font-size: 1rem;
+}
+
+.icon-toggle {
+  background: none;
+  border: none;
+  padding: 0.375rem;
+  cursor: pointer;
+  color: #64748b;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: #374151;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &.transparent {
+    color: rgba(255, 255, 255, 0.6);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+  }
+}
+
+.icon-valid {
+  color: #10b981;
+  font-size: 1.125rem;
+  animation: scale-in 0.3s ease-out;
+}
+
+.icon-invalid {
+  color: #ef4444;
+  font-size: 1.125rem;
+  animation: shake 0.4s ease-in-out;
+}
+
+// ============================================
+// Validation Messages
+// ============================================
+
+.validation-messages {
+  margin-top: 0.375rem;
+  min-height: 1.25rem;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: #ef4444;
+  margin: 0;
+  animation: slide-down 0.25s ease-out;
+
+  i {
+    font-size: 0.75rem;
+  }
+}
+
+// ============================================
+// Animations
+// ============================================
+
+@keyframes scale-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-3px); }
+  40%, 80% { transform: translateX(3px); }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ============================================
+// Responsive
+// ============================================
+
+@media (max-width: 640px) {
+  .input-field {
+    font-size: 16px; // Prevents iOS zoom
+  }
+}

@@ -1,0 +1,19 @@
+// ============================================
+// App Root Styles
+// ============================================
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+main {
+  min-height: 100vh;
+
+  // Add padding when navbar is present
+  &.has-navbar {
+    padding-top: 64px; // Height of navbar
+  }
+}
+
+

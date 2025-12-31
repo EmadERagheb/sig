@@ -1,0 +1,108 @@
+<div class="input-wrapper">
+    <div class="input-container">
+        <!-- Input Field -->
+        <input 
+            [type]="type" 
+            [formControl]="control"
+            [id]="'input-' + label()"
+            placeholder=" "
+            autocomplete="off"
+            class="input-field"
+            [class.transparent]="isTransparent()"
+            [class.has-value]="control.value"
+            [class.is-error]="control.invalid && control.touched && showValidation()"
+            [class.is-success]="control.valid && control.touched && showValidation()">
+        
+        <!-- Floating Label -->
+        <label 
+            [for]="'input-' + label()"
+            class="input-label"
+            [class.transparent]="isTransparent()">
+            {{ label() }}
+        </label>
+
+        <!-- Underline -->
+        <span class="input-underline"
+              [class.transparent]="isTransparent()"
+              [class.is-error]="control.invalid && control.touched && showValidation()"
+              [class.is-success]="control.valid && control.touched && showValidation()">
+        </span>
+
+        <!-- Icons Container -->
+        <div class="input-icons">
+            <!-- Loading Spinner -->
+            @if (control.status === 'PENDING' && showLoader()) {
+                <span class="icon-spinner">
+                    <fa-icon [icon]="faSpinner" animation="spin"></fa-icon>
+                </span>
+            }
+
+            <!-- Password Toggle -->
+            @if (inputType() === 'password') {
+                <button 
+                    type="button"
+                    (click)="toggleIcon()"
+                    class="icon-toggle"
+                    [class.transparent]="isTransparent()">
+                    <fa-icon [icon]="type === 'password' ? faEyeSlash : faEye"></fa-icon>
+                </button>
+            }
+
+            <!-- Validation Icon -->
+            @if (showValidation() && control.touched && control.status !== 'PENDING') {
+                @if (control.valid) {
+                    <span class="icon-valid">
+                        <i class="fa fa-check-circle"></i>
+                    </span>
+                }
+                @if (control.invalid) {
+                    <span class="icon-invalid">
+                        <i class="fa fa-exclamation-circle"></i>
+                    </span>
+                }
+            }
+        </div>
+    </div>
+
+    <!-- Validation Messages -->
+    @if (showValidation()) {
+        <div class="validation-messages">
+            @if (control.hasError('required') && control.touched) {
+                <p class="error-message">
+                    <i class="fa fa-info-circle"></i>
+                    {{ label() }} is required
+                </p>
+            }
+            @if (control.hasError('minlength') && control.touched) {
+                <p class="error-message">
+                    <i class="fa fa-info-circle"></i>
+                    {{ label() }} must be at least {{ control.getError('minlength')['requiredLength'] }} characters
+                </p>
+            }
+            @if (control.hasError('maxlength') && control.touched) {
+                <p class="error-message">
+                    <i class="fa fa-info-circle"></i>
+                    {{ label() }} can't exceed {{ control.getError('maxlength')['requiredLength'] }} characters
+                </p>
+            }
+            @if (control.hasError('ismatch') && control.touched) {
+                <p class="error-message">
+                    <i class="fa fa-times-circle"></i>
+                    {{ label() }} does not match
+                </p>
+            }
+            @if (control.hasError('nameexists')) {
+                <p class="error-message">
+                    <i class="fa fa-times-circle"></i>
+                    {{ label() }} "{{ control.value }}" is already taken
+                </p>
+            }
+            @if (control.errors?.['emailExists']) {
+                <p class="error-message">
+                    <i class="fa fa-times-circle"></i>
+                    This email address is already registered
+                </p>
+            }
+        </div>
+    }
+</div>

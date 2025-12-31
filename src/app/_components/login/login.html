@@ -1,0 +1,59 @@
+<div class="login-page">
+    <div class="login-container">
+        <!-- Login Card -->
+        <div class="login-card">
+            <!-- Logo/Header -->
+            <div class="login-header">
+                <div class="logo-circle">
+                    <fa-icon [icon]="faLogin" class="logo-icon"></fa-icon>
+                </div>
+                <h1 class="login-title">Welcome Back</h1>
+                <p class="login-subtitle">Sign in to your account</p>
+            </div>
+
+            <!-- Error Message -->
+            @if (errorMessage) {
+                <div class="error-alert">
+                    <i class="fa fa-exclamation-circle"></i>
+                    <span>{{ errorMessage }}</span>
+                </div>
+            }
+
+            <!-- Login Form -->
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+                <!-- Username Field -->
+                <div class="form-field">
+                    <app-text-input 
+                        formControlName="userName" 
+                        label="Username" 
+                        [isTransparent]="true">
+                    </app-text-input>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-field">
+                    <app-text-input 
+                        formControlName="password" 
+                        label="Password" 
+                        inputType="password"
+                        [isTransparent]="true">
+                    </app-text-input>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" [disabled]="isLoading()" class="submit-btn">
+                    @if (isLoading()) {
+                        <fa-icon [icon]="faSpinner" animation="spin"></fa-icon>
+                        <span>Signing in...</span>
+                    } @else {
+                        <fa-icon [icon]="faLogin"></fa-icon>
+                        <span>Sign In</span>
+                    }
+                </button>
+            </form>
+        </div>
+
+        <!-- Footer Text -->
+        <p class="copyright">© 2025 GFIT. All rights reserved.</p>
+    </div>
+</div>

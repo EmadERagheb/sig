@@ -1,0 +1,77 @@
+<nav class="navbar">
+    <div class="navbar-container">
+        <!-- Logo/Brand -->
+        <div class="navbar-brand">
+            <a routerLink="/home" class="brand-link">
+                <span class="brand-text">GFIT</span>
+            </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="navbar-menu">
+            <!-- Nav Links -->
+            <div class="nav-links">
+                <a routerLink="/home" class="nav-link">
+                    <fa-icon [icon]="faHome"></fa-icon>
+                    <span>Home</span>
+                </a>
+            </div>
+
+            <!-- Right Section -->
+            <div class="nav-right">
+                <!-- Connection Status -->
+                <div class="connection-status" [class.connected]="isConnected()" [class.connecting]="isConnecting() || isReconnecting()">
+                    <span class="status-indicator">
+                        <fa-icon [icon]="faCircle" class="status-dot"></fa-icon>
+                    </span>
+                    <span class="status-text">{{ connectionStatusText() }}</span>
+                </div>
+
+                <!-- User Info -->
+                @if (currentUser()) {
+                    <div class="user-info">
+                        <span class="user-name">{{ currentUser()?.user?.traderCode }}</span>
+                    </div>
+                }
+
+                <!-- Logout Button -->
+                <button class="logout-btn" (click)="logout()" title="Logout">
+                    <fa-icon [icon]="faSignOut"></fa-icon>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-toggle" (click)="toggleMobileMenu()">
+            <fa-icon [icon]="isMobileMenuOpen ? faTimes : faBars"></fa-icon>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    @if (isMobileMenuOpen) {
+        <div class="mobile-menu">
+            <a routerLink="/home" class="mobile-link" (click)="toggleMobileMenu()">
+                <fa-icon [icon]="faHome"></fa-icon>
+                <span>Home</span>
+            </a>
+            
+            <div class="mobile-status" [class.connected]="isConnected()" [class.connecting]="isConnecting() || isReconnecting()">
+                <fa-icon [icon]="faCircle" class="status-dot"></fa-icon>
+                <span>{{ connectionStatusText() }}</span>
+            </div>
+
+            @if (currentUser()) {
+                <div class="mobile-user">
+                    <span>{{ currentUser()?.user?.traderCode }}</span>
+                </div>
+            }
+
+            <button class="mobile-logout" (click)="logout()">
+                <fa-icon [icon]="faSignOut"></fa-icon>
+                <span>Logout</span>
+            </button>
+        </div>
+    }
+</nav>
+
